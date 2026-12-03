@@ -28,3 +28,4 @@ class Subscription(Base):
     created_at = Column(TIMESTAMP, server_default = func.now())
 
     customer = relationship("Customer", back_populates="subscriptions")
+    product = relationship("Product", back_populates="subscriptions")   
