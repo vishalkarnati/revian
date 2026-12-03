@@ -1,4 +1,6 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+from backend.schemas.subscription_schema import SubscriptionResponse
 
 
 class CustomerResponse(BaseModel):
@@ -9,6 +11,7 @@ class CustomerResponse(BaseModel):
     industry: str | None = None
     country: str | None = None
 
-    model_config = {
-        "from_attributes": True
-    }
+    model_config = ConfigDict(from_attributes=True)
+
+class CustomerDetailResponse(CustomerResponse):
+    subscriptions: list[SubscriptionResponse] = Field(default_factory=list)
