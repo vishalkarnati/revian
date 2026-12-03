@@ -9,3 +9,4 @@ langchain
 langchain-openai
 python-dotenv
 pydantic
+eamil-validator
