@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from app.services.document_processing.document_extraction_service import (
+from app.services.data_process_and_chunks.document_extraction_service import (
     DocumentExtractionService
 )
 
-from app.services.document_processing.document_chunking_service import (
+from app.services.data_process_and_chunks.document_chunking_service import (
     DocumentChunkingService
 )
 

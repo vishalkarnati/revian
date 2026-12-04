@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.models.document import Document
 
-from app.services.document_processing.document_processing_service import (
+from app.services.data_process_and_chunks.document_processing_service import (
     DocumentProcessingService
 )
 
