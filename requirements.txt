@@ -14,3 +14,5 @@ httpx
 google-genai
 python-multipart 
 aiofiles
+pymupdf
+tiktoken

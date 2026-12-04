@@ -10,6 +10,10 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.models.document import Document
 
+from app.services.document_processing.document_processing_service import (
+    DocumentProcessingService
+)
+
 
 router = APIRouter( prefix="/documents", tags=["Documents"] )
 
@@ -125,25 +129,24 @@ async def upload_document(
 
         db.refresh(document)
 
+        # Process the uploaded document
+        processing_result = DocumentProcessingService.process_document(
+            db=db,
+            document_id=document.document_id,
+            file_path=str(file_path)
+        )
+
         # 9. Return upload details
         return {
-
-            "message": "Document uploaded successfully",
-
+            "message": "Document uploaded and processed successfully",
             "document_id": document.document_id,
-
             "document_name": document.document_name,
-
             "customer_id": document.customer_id,
-
             "file_path": document.file_path,
-
             "file_size": file_size,
-
             "document_type": document.document_type,
-
-            "uploaded_at": document.uploaded_at
-
+            "uploaded_at": document.uploaded_at,
+            "processing": processing_result
         }
 
     except Exception:

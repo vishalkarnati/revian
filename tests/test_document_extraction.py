@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from app.services.document_extraction_service import (
+from app.services.document_processing.document_extraction_service import (
     DocumentExtractionService
 )
 
