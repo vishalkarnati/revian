@@ -11,3 +11,4 @@ python-dotenv
 pydantic
 email-validator
 httpx
+google-genai>=1.0.0

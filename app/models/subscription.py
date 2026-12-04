@@ -2,7 +2,7 @@ from sqlalchemy import Column, BigInteger, String, Date, Numeric, TIMESTAMP, For
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 
-from backend.core.database import Base
+from app.core.database import Base
 
 
 class Subscription(Base):

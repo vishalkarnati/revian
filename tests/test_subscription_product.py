@@ -1,5 +1,5 @@
-from backend.core.database import SessionLocal
-from backend.models.subscription import Subscription
+from app.core.database import SessionLocal
+from app.models.subscription import Subscription
 
 db = SessionLocal()
 

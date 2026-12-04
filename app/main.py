@@ -2,9 +2,11 @@ from fastapi import FastAPI, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
-from backend.core.database import SessionLocal
+from app.ai.routers.ai_router import router as ai_router
 
-from backend.services.customer_service import (
+from app.core.database import SessionLocal
+
+from app.services.customer_service import (
     get_all_customers,
     get_customer_with_subscriptions,
     create_customer,
@@ -12,7 +14,7 @@ from backend.services.customer_service import (
     delete_customer
 )
 
-from backend.schemas.customer_schema import (
+from app.schemas.customer_schema import (
     CustomerCreate,
     CustomerUpdate,
     CustomerResponse,
@@ -176,3 +178,11 @@ def remove_customer(
         )
 
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+
+app.include_router(
+    ai_router,
+    prefix="/api/v1"
+)
+

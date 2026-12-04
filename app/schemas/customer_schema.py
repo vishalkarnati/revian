@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr, ConfigDict, Field
 
-from backend.schemas.subscription_schema import SubscriptionResponse
+from app.schemas.subscription_schema import SubscriptionResponse
 
 
 # Used when creating a customer

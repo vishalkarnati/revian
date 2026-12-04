@@ -1,9 +1,9 @@
 from sqlalchemy.orm import Session, joinedload
 
-from backend.models.customer import Customer
-from backend.models.subscription import Subscription
+from app.models.customer import Customer
+from app.models.subscription import Subscription
 
-from backend.schemas.customer_schema import CustomerCreate, CustomerUpdate
+from app.schemas.customer_schema import CustomerCreate, CustomerUpdate
 
 
 # Retrieve all customers

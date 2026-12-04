@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict
 
-from backend.schemas.product_schema import ProductResponse
+from app.schemas.product_schema import ProductResponse
 
 
 class SubscriptionResponse(BaseModel):

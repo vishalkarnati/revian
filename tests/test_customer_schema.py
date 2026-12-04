@@ -1,6 +1,6 @@
-from backend.core.database import SessionLocal
-from backend.services.customer_service import get_customer_by_id
-from backend.schemas.customer_schema import CustomerResponse
+from app.core.database import SessionLocal
+from app.services.customer_service import get_customer_by_id
+from app.schemas.customer_schema import CustomerResponse
 
 db = SessionLocal()
 
