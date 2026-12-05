@@ -24,17 +24,16 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
     def dimensions(self) -> int:
         return settings.EMBEDDING_DIMENSIONS
 
-    async def embed_texts(self, texts: list[str]) -> list[list[float]]:
+    async def embed_texts( self, texts: list[str], task_type: str ) -> list[list[float]]:
 
         if not texts:
             return []
 
-        # This function(embed_content) try to embed the incoming texts.
         response = await self.client.aio.models.embed_content(
             model=self.model_name,
             contents=texts,
             config=types.EmbedContentConfig(
-                task_type="RETRIEVAL_DOCUMENT",
+                task_type=task_type,
                 output_dimensionality=self.dimensions
             )
         )
@@ -48,6 +47,8 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
         ]
 
         if len(embeddings) != len(texts):
-            raise ValueError("Mismatch between input texts and embeddings")
+            raise ValueError(
+                "Mismatch between input texts and embeddings"
+            )
 
         return embeddings

@@ -15,11 +15,10 @@ class EmbeddingProvider(ABC):
         pass
 
     @abstractmethod
-    async def embed_texts(self, texts: List[str]) -> List[List[float]]:
-        """
-        Generate embeddings for a list of text inputs.
-
-        Returns:
-            A list of numerical vectors.
-        """
+    async def embed_texts(
+        self,
+        texts: list[str],
+        task_type: str
+    ) -> list[list[float]]:
+        """Generate embeddings for a list of text inputs."""
         pass
