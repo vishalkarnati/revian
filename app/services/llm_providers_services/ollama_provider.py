@@ -1,6 +1,6 @@
 import httpx
 
-from app.ai.services.providers.base import LLMProvider
+from app.services.llm_providers_services.base import LLMProvider
 
 
 class OllamaProvider(LLMProvider):

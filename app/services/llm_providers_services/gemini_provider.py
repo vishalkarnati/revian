@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from google import genai
 
-from app.ai.services.providers.base import LLMProvider
+from app.services.llm_providers_services.base import LLMProvider
 
 
 load_dotenv()

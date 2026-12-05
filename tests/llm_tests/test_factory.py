@@ -1,4 +1,4 @@
-from app.ai.services.providers.factory import get_llm_provider
+from app.services.llm_providers_services.factory import get_llm_provider
 
 
 # Test Ollama provider

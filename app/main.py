@@ -3,7 +3,8 @@ from fastapi import FastAPI
 from app.api.routes.customer_routes import router as customer_router
 from app.api.routes.document_routes import router as document_router
 
-from app.ai.routers.ai_router import router as ai_router
+from app.api.routes.ai_router import router as ai_router
+from app.api.routes.embedding_router import router as embedding_router
 
 
 app = FastAPI(
@@ -34,3 +35,5 @@ app.include_router(ai_router, prefix="/api/v1")
 # 3. Documents Insertion Router 
 app.include_router(document_router, prefix="/api/v1")
 
+# 4. Embedding Creation Router
+app.include_router(embedding_router)

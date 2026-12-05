@@ -1,7 +1,7 @@
-from app.ai.services.providers.base import LLMProvider
+from app.services.llm_providers_services.base import LLMProvider
 
-from app.ai.services.providers.ollama_provider import OllamaProvider
-from app.ai.services.providers.gemini_provider import GeminiProvider
+from app.services.llm_providers_services.ollama_provider import OllamaProvider
+from app.services.llm_providers_services.gemini_provider import GeminiProvider
 
 
 def get_llm_provider(provider: str) -> LLMProvider:
