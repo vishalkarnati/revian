@@ -13,6 +13,7 @@ class VectorSearchService:
         top_k: int = 5
     ):
 
+        # This is the actual query which returns the similar chunks.
         query = text("""
             SELECT
                 dc.chunk_id,
