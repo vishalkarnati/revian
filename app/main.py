@@ -5,6 +5,7 @@ from app.api.routes.document_routes import router as document_router
 from app.api.routes.ai_router import router as ai_router
 from app.api.routes.embedding_router import router as embedding_router
 from app.api.routes.semantic_search_router import router as semantic_search_router
+from app.api.routes.rag import router as rag_router
 
 
 app = FastAPI(
@@ -40,3 +41,6 @@ app.include_router(embedding_router)
 
 # 5. Semantic search Router
 app.include_router(semantic_search_router)
+
+# 6. RAG Router
+app.include_router(rag_router)

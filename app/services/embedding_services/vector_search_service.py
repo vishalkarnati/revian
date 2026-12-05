@@ -17,6 +17,7 @@ class VectorSearchService:
             SELECT
                 dc.chunk_id,
                 dc.document_id,
+                d.document_name,
                 dc.chunk_index,
                 dc.chunk_text,
                 dc.page_number,
@@ -28,6 +29,9 @@ class VectorSearchService:
 
             JOIN document_chunks dc
                 ON dc.chunk_id = de.chunk_id
+            
+            JOIN documents d
+                ON d.document_id = dc.document_id
 
             WHERE
                 de.model_name = :model_name
