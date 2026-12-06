@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 
 
-class DocumentChunkService:
+class EmbeddingChunkService:
 
     @staticmethod
     def get_unprocessed_chunks(

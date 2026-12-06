@@ -2,8 +2,8 @@ from sqlalchemy.orm import Session
 
 from app.schemas.rag import RAGResponse, RAGSource
 
-from app.services.embedding_services.semantic_search_service import SemanticSearchService
 from app.services.llm_providers_services.factory import get_llm_provider
+from app.services.semantic_search.semantic_search_service import SemanticSearchService
 
 
 class RAGService:

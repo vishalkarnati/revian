@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
 from app.services.embedding_services.embedding_service import EmbeddingService
-from app.services.embedding_services.vector_search_service import VectorSearchService
+from app.services.semantic_search.vector_search_service import VectorSearchService
 
 
 class SemanticSearchService:

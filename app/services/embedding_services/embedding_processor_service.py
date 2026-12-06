@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
 from app.services.embedding_services.embedding_service import EmbeddingService
-from app.services.embedding_services.document_chunk_service import DocumentChunkService
+from app.services.embedding_services.embedding_chunk_service import EmbeddingChunkService
 from app.models.document_embedding import DocumentEmbedding
 
 
@@ -11,7 +11,7 @@ class EmbeddingProcessorService:
 
         self.embedding_service = EmbeddingService()
 
-        self.chunk_service = DocumentChunkService()
+        self.chunk_service = EmbeddingChunkService()
 
     async def process_unembedded_chunks( self, db: Session, batch_size: int = 100 ) -> int:
 

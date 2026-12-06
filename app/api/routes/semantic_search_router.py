@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.services.embedding_services.semantic_search_service import (SemanticSearchService)
 from app.schemas.semantic_search_schema import SemanticSearchResponse
+from app.services.semantic_search.semantic_search_service import SemanticSearchService
 
 router = APIRouter(
     prefix="/api/v1/search",
