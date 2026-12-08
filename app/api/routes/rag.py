@@ -5,7 +5,7 @@ from app.core.database import get_db
 
 from app.schemas.rag import RAGRequest, RAGResponse
 
-from app.services.rag_service import RAGService
+from app.services.rag_services.rag_service import RAGService
 
 
 router = APIRouter(
