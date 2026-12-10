@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 
 from app.services.embedding_services.embedding_service import EmbeddingService
 from app.services.embedding_services.embedding_chunk_service import EmbeddingChunkService
-from app.models.document_embedding import DocumentEmbedding
+from app.models.document_models.document_embedding import DocumentEmbedding
 
 
 class EmbeddingProcessorService:

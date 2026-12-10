@@ -8,7 +8,7 @@ from fastapi import (APIRouter, UploadFile, File, HTTPException, Depends, Form)
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.models.document import Document
+from app.models.document_models.document import Document
 
 from app.services.data_process_and_chunks.document_processing_service import (
     DocumentProcessingService

@@ -1,4 +1,8 @@
+from uuid import UUID
+
 from sqlalchemy.orm import Session
+
+from app.services.conversation_services.conversation_context_service import ConversationContextService
 
 from app.services.sql_to_query_services.sql_query_generation_service import generate_sql_query
 from app.services.sql_to_query_services.sql_execution_service import execute_sql_query
@@ -6,10 +10,12 @@ from app.services.sql_to_query_services.sql_result_formatting_service import for
 from app.services.sql_to_query_services.sql_answer_generation_service import generate_sql_answer
 
 
+
 async def retrieve_sql_data(
     question: str,
     provider: str,
     db: Session,
+    conversation_id: UUID = None,
     max_rows: int = 100
 ) -> dict:
 
@@ -19,7 +25,6 @@ async def retrieve_sql_data(
         provider=provider
     )
 
-
     # STEP 2: Validate and execute SQL against PostgreSQL
     execution_results = execute_sql_query(
         db=db,
@@ -27,15 +32,28 @@ async def retrieve_sql_data(
         max_rows=max_rows
     )
 
-
     # STEP 3: Format database results
     formatted_results = format_sql_results(
         execution_results
     )
 
+    # STEP 4: Update conversation context if document records are returned
+    if conversation_id and formatted_results["rows"]:
 
-    # STEP 4: Generate a natural-language business answer
-    # by passing the same quesion again.
+        rows = formatted_results["rows"]
+
+        if (
+            all(isinstance(row, dict) for row in rows)
+            and all("document_id" in row for row in rows)
+        ):
+
+            ConversationContextService.update_context_from_document_results(
+                db=db,
+                conversation_id=conversation_id,
+                rows=rows
+            )
+
+    # STEP 5: Generate a natural-language business answer
     answer = await generate_sql_answer(
         question=question,
         generated_sql=generated_sql,
@@ -43,8 +61,7 @@ async def retrieve_sql_data(
         provider=provider
     )
 
-
-    # STEP 5: Return the final response
+    # STEP 6: Return the final response
     return {
         "question": question,
         "generated_sql": generated_sql,

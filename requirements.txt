@@ -17,3 +17,5 @@ aiofiles
 pymupdf
 tiktoken
 sqlglot
+pytest
+pytest-asyncio

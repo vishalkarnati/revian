@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from app.models.document_chunk import DocumentChunk
+from app.models.document_models.document_chunk import DocumentChunk
 
 
 class DocumentChunkService:

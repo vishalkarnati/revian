@@ -2,7 +2,7 @@ import uuid
 
 from sqlalchemy.orm import Session
 
-from app.models.conversation import Conversation
+from app.models.conversation_models.conversation import Conversation
 
 
 def create_conversation(db: Session) -> Conversation:
