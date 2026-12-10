@@ -86,6 +86,18 @@ def get_database_schema() -> str:
     - created_at: TIMESTAMP
 
 
+    8. documents
+    - document_id: BIGINT, PRIMARY KEY
+    - customer_id: BIGINT, FOREIGN KEY REFERENCES customers(customer_id)
+    - contract_id: BIGINT, FOREIGN KEY REFERENCES contracts(contract_id)
+    - invoice_id: BIGINT, FOREIGN KEY REFERENCES invoices(invoice_id)
+    - document_name: VARCHAR(255)
+    - document_type: VARCHAR(100)
+    - file_path: TEXT
+    - mime_type: VARCHAR(100)
+    - uploaded_at: TIMESTAMP
+
+
     TABLE RELATIONSHIPS:
 
     - customers.customer_id = subscriptions.customer_id
@@ -98,6 +110,12 @@ def get_database_schema() -> str:
     - subscriptions.subscription_id = revenue_transactions.subscription_id
     - invoices.invoice_id = revenue_transactions.invoice_id
 
+    DOCUMENT RELATIONSHIPS:
+
+    - customers.customer_id = documents.customer_id
+    - contracts.contract_id = documents.contract_id
+    - invoices.invoice_id = documents.invoice_id
+
 
     IMPORTANT RULES:
 
@@ -107,6 +125,20 @@ def get_database_schema() -> str:
     - Never generate INSERT, UPDATE, DELETE, DROP, ALTER or TRUNCATE.
     - Do not generate multiple SQL statements.
     - Use appropriate JOIN conditions when querying multiple tables.
+
+    DOCUMENT-SPECIFIC RULES:
+
+    - Use the documents table to identify uploaded documents.
+    - Use documents.customer_id to retrieve documents belonging to a customer.
+    - Use documents.contract_id to identify documents associated with a contract.
+    - Use documents.invoice_id to identify documents associated with an invoice.
+    - Use document_name, document_type and document_id to identify and describe documents.
+    - Do not assume that every customer, contract or invoice has an uploaded document.
+    - Do not use the documents table to retrieve document contents.
+    - Document contents are stored in the RAG system and must be retrieved through RAG.
+    - When a question requires document content, retrieve the relevant document_id values
+      through SQL so they can be passed to the RAG retrieval service.
+    - Never query document_chunks or document_embeddings directly.
     """
 
     return schema

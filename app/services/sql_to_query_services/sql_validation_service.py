@@ -11,10 +11,11 @@ ALLOWED_TABLES = {
     "invoices",
     "payments",
     "revenue_transactions",
+    "documents",
 }
 
 
-# Allowed columns across the business tables
+# Allowed columns across the business and document tables
 ALLOWED_COLUMNS = {
     "customer_id",
     "customer_name",
@@ -64,6 +65,14 @@ ALLOWED_COLUMNS = {
     "transaction_date",
     "amount",
     "currency",
+
+    # Document table columns
+    "document_id",
+    "document_name",
+    "document_type",
+    "file_path",
+    "mime_type",
+    "uploaded_at",
 }
 
 
@@ -108,7 +117,6 @@ def validate_sql_query(sql_query: str) -> str:
     if query.args.get("into") is not None:
         raise ValueError("SELECT INTO statements are not allowed.")
 
-
     # Validate referenced tables
     referenced_tables = {
         table.name.lower()
@@ -125,7 +133,6 @@ def validate_sql_query(sql_query: str) -> str:
             f"Unauthorized tables detected: {invalid_tables}"
         )
 
-
     # Validate referenced columns
     for column in query.find_all(exp.Column):
 
@@ -139,7 +146,6 @@ def validate_sql_query(sql_query: str) -> str:
             raise ValueError(
                 f"Unauthorized column detected: {column_name}"
             )
-
 
     # Block dangerous database functions
     for function in query.find_all(exp.Func):
