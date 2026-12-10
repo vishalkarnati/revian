@@ -7,6 +7,7 @@ from app.api.routes.embedding_router import router as embedding_router
 from app.api.routes.semantic_search_router import router as semantic_search_router
 from app.api.routes.rag import router as rag_router
 from app.api.routes.sql import router as sql_router
+from app.api.routes.conversation_routes import router as conversation_router
 
 
 app = FastAPI(
@@ -48,3 +49,6 @@ app.include_router(rag_router)
 
 # 7. NL to SQL to NL 
 app.include_router(sql_router)
+
+# 8. Conversation Router
+app.include_router(conversation_router)
