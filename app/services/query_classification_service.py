@@ -44,20 +44,30 @@ async def classify_query(
     RETRIEVAL TYPES:
 
     1. sql:
-       Use for structured business data such as revenue, invoices,
-       payments, subscriptions, contracts, and customer records.
+    Structured business data such as revenue, invoices, payments, subscriptions, contracts, and customer records.
 
     2. rag:
-       Use for unstructured document content such as contract clauses,
-       policies, document summaries, and explanations.
+    Information that should be retrieved from uploaded or indexed documents.
+    This includes:
+    - Contract clauses and payment terms.
+    - Customer documents and reports.
+    - Technical skills and technologies.
+    - Software and programming concepts mentioned in documents.
+    - Policies, procedures, and business explanations.
+    - Any question asking about information contained in indexed documents.
 
     3. hybrid:
-       Use when both structured business data and document content
-       are required.
+    Questions requiring both structured database information and document content.
 
     4. none:
-       Use when no database or document retrieval is required.
+    General conversation that does not require database or document retrieval, such as greetings, small talk, and casual conversation.
 
+    ADDITIONAL RULES:
+    - Do not classify a question as NONE merely because it is unrelated to revenue intelligence.
+    - If the user asks for information that could be available in indexed documents, prefer RAG.
+    - For example, "What are the skills required for Oracle?" should be classified as RAG when technical skills information is part of the indexed knowledge base.
+    - Use NONE only when retrieval is genuinely unnecessary.
+    
     RETRIEVAL SCOPES:
 
     1. current_customer:

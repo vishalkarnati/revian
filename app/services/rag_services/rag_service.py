@@ -34,12 +34,14 @@ class RAGService:
         self,
         db: Session,
         question: str,
-        top_k: int = 5
+        top_k: int = 5,
+        conversation_id=None
     ):
         results = await self.semantic_search_service.search(
             db=db,
             query=question,
-            top_k=top_k
+            top_k=top_k,
+            conversation_id=conversation_id
         )
 
         return results
@@ -116,16 +118,18 @@ class RAGService:
         db: Session,
         question: str,
         provider: str = "gemini",
-        top_k: int = 5
+        top_k: int = 5,
+        conversation_id=None
     ) -> RAGResponse:
 
         # Step 1: Retrieve relevant document chunks
         retrieved_chunks = await self.retrieve_context(
             db=db,
             question=question,
-            top_k=top_k
+            top_k=top_k,
+            conversation_id=conversation_id
         )
-
+        
 
         # Step 2: Handle empty search results
         if not retrieved_chunks:
