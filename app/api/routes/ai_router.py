@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from app.schemas.ai_schema import AIChatRequest, AIChatResponse
-from app.services.llm_providers_services.factory import get_llm_provider
+from app.providers.llm.factory import get_llm_provider
 
 router = APIRouter(
     prefix="/ai",

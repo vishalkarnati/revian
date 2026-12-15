@@ -1,13 +1,13 @@
 from fastapi import FastAPI
 
-from app.api.routes.customer_routes import router as customer_router
-from app.api.routes.document_routes.document_routes import router as document_router
+from app.features.business_data.api.customer_routes import router as customer_router
+from app.features.document_ingestion.api.document_routes import router as document_router
 from app.api.routes.ai_router import router as ai_router
-from app.api.routes.document_routes.embedding_router import router as embedding_router
-from app.api.routes.semantic_search_router import router as semantic_search_router
-from app.api.routes.rag import router as rag_router
-from app.api.routes.sql import router as sql_router
-from app.api.routes.conversation_routes.conversation_routes import router as conversation_router
+from app.features.document_ingestion.api.embedding_router import router as embedding_router
+from app.features.semantic_search.api.semantic_search_router import router as semantic_search_router
+from app.features.rag.api.rag import router as rag_router
+from app.features.sql_retrieval.api.sql import router as sql_router
+from app.features.conversations.api.conversation_routes import router as conversation_router
 
 
 app = FastAPI(
