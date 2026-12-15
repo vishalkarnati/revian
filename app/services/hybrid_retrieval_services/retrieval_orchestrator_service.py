@@ -2,8 +2,8 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from app.services.hybrid_answer_generation_service import generate_hybrid_answer
-from app.services.query_classification_service import classify_query
+from app.services.hybrid_retrieval_services.hybrid_answer_generation_service import generate_hybrid_answer
+from app.services.hybrid_retrieval_services.query_classification_service import classify_query
 from app.services.rag_services.rag_service import RAGService
 from app.services.sql_to_query_services.sql_retrieval_service import retrieve_sql_data
 
